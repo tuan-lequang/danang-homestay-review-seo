@@ -1,0 +1,55 @@
+﻿# Dependencies & package managers
+node_modules/
+.pnpm-store/
+
+# Next.js & build outputs
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & secrets (cho phép commit file mẫu .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Testing & coverage
+coverage/
+.vitest/
+playwright-report/
+test-results/
+blob-report/
+
+# Python (cho scripts trong .agent/skills/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+.cache/
+*.tmp
+*.swp
+
+# Local DB dumps
+*.sqlite
+*.db
+*.dump
+
+# OS & Editor noise (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
