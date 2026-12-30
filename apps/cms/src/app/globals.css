@@ -1,1 +1,135 @@
 @import "tailwindcss";
+
+:root {
+  --cms-bg: #f8f7f4;
+  --cms-surface: #ffffff;
+  --cms-surface-subtle: #f3f1ec;
+  --cms-border: #e5e2da;
+  --cms-border-strong: #d3cec2;
+  --cms-ink: #17212b;
+  --cms-ink-muted: #5a6573;
+  --cms-ink-soft: #7b8694;
+  --cms-brand: #0f766e;
+  --cms-brand-hover: #0d5e58;
+  --cms-brand-soft: #f0fdfa;
+  --cms-brand-border: #99f6e4;
+  --cms-success: #15803d;
+  --cms-success-soft: #dcfce7;
+  --cms-warning: #b45309;
+  --cms-warning-soft: #fef3c7;
+  --cms-danger: #b91c1c;
+  --cms-danger-soft: #fee2e2;
+  --cms-neutral-soft: #f1f5f9;
+  --cms-shadow-sm: 0 1px 2px rgba(23, 33, 43, 0.05);
+  --cms-shadow-md: 0 10px 28px rgba(23, 33, 43, 0.08);
+}
+
+@theme inline {
+  --color-cms-bg: var(--cms-bg);
+  --color-cms-surface: var(--cms-surface);
+  --color-cms-surface-subtle: var(--cms-surface-subtle);
+  --color-cms-border: var(--cms-border);
+  --color-cms-border-strong: var(--cms-border-strong);
+  --color-cms-ink: var(--cms-ink);
+  --color-cms-muted: var(--cms-ink-muted);
+  --color-cms-soft: var(--cms-ink-soft);
+  --color-cms-brand: var(--cms-brand);
+  --color-cms-brand-hover: var(--cms-brand-hover);
+  --color-cms-brand-soft: var(--cms-brand-soft);
+  --color-cms-brand-border: var(--cms-brand-border);
+  --color-cms-success: var(--cms-success);
+  --color-cms-success-soft: var(--cms-success-soft);
+  --color-cms-warning: var(--cms-warning);
+  --color-cms-warning-soft: var(--cms-warning-soft);
+  --color-cms-danger: var(--cms-danger);
+  --color-cms-danger-soft: var(--cms-danger-soft);
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--cms-bg);
+  color: var(--cms-ink);
+  font-family: var(--font-sans);
+}
+
+/* Tiptap editor content styling */
+.cms-prose {
+  color: var(--cms-ink);
+  line-height: 1.75;
+  font-size: 0.975rem;
+}
+
+.cms-prose:focus {
+  outline: none;
+}
+
+.cms-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  color: var(--cms-ink);
+}
+
+.cms-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--cms-ink);
+}
+
+.cms-prose p {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.cms-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.cms-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.cms-prose li {
+  margin: 0.25rem 0;
+}
+
+.cms-prose blockquote {
+  border-left: 3px solid var(--cms-brand);
+  background-color: var(--cms-brand-soft);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #1f3b3a;
+  font-style: italic;
+}
+
+.cms-prose a {
+  color: var(--cms-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cms-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  border: 1px solid var(--cms-border);
+}
+
+.cms-prose p.is-editor-empty:first-child::before {
+  color: var(--cms-ink-soft);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
