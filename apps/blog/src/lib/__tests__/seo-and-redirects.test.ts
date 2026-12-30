@@ -251,27 +251,15 @@ describe('SEO metadata, JSON-LD, and optional marketing env', () => {
 });
 
 describe('sitemap.ts and robots.ts', () => {
-  const originalSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  const originalDatabaseUrl = process.env.DATABASE_URL;
-
   beforeEach(() => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://reviewhomestaydanang.vn';
-    process.env.DATABASE_URL = 'postgresql://example:example@localhost:5432/test';
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://reviewhomestaydanang.vn');
+    vi.stubEnv('DATABASE_URL', 'postgresql://example:example@localhost:5432/test');
     getAllCategoriesMock.mockReset();
     getPublishedPostsForSitemapMock.mockReset();
   });
 
   afterEach(() => {
-    if (originalSiteUrl === undefined) {
-      delete process.env.NEXT_PUBLIC_SITE_URL;
-    } else {
-      process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
-    }
-    if (originalDatabaseUrl === undefined) {
-      delete process.env.DATABASE_URL;
-    } else {
-      process.env.DATABASE_URL = originalDatabaseUrl;
-    }
+    vi.unstubAllEnvs();
   });
 
   it('generates sitemap entries for homepage, 4 categories, and published posts', async () => {

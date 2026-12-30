@@ -50,24 +50,20 @@ describe('verifyRevalidateSecret & buildRevalidatePaths', () => {
   });
 });
 
-describe('POST /api/revalidate', () => {
-  const originalSecret = process.env.REVALIDATE_SECRET;
+const MOCK_SECRET = 'mock-revalidate-secret-placeholder-32-chars';
 
+describe('POST /api/revalidate', () => {
   beforeEach(() => {
     revalidatePathMock.mockReset();
-    process.env.REVALIDATE_SECRET = 'test-revalidate-secret-value-min-32-chars';
+    vi.stubEnv('REVALIDATE_SECRET', MOCK_SECRET);
   });
 
   afterEach(() => {
-    if (originalSecret === undefined) {
-      delete process.env.REVALIDATE_SECRET;
-    } else {
-      process.env.REVALIDATE_SECRET = originalSecret;
-    }
+    vi.unstubAllEnvs();
   });
 
   it('returns 500 when REVALIDATE_SECRET is not configured', async () => {
-    delete process.env.REVALIDATE_SECRET;
+    vi.stubEnv('REVALIDATE_SECRET', '');
 
     const response = await POST(
       makeRequest({ slug: 'review-homestay-da-nang' }, 'any-secret'),
@@ -89,18 +85,16 @@ describe('POST /api/revalidate', () => {
   });
 
   it('returns 400 for malformed JSON or invalid Zod payload', async () => {
-    const badJsonRes = await POST(
-      makeRequest('{ invalid json', process.env.REVALIDATE_SECRET),
-    );
+    const badJsonRes = await POST(makeRequest('{ invalid json', MOCK_SECRET));
     expect(badJsonRes.status).toBe(400);
 
     const badSlugRes = await POST(
-      makeRequest({ slug: 'Invalid Slug Tiếng Việt' }, process.env.REVALIDATE_SECRET),
+      makeRequest({ slug: 'Invalid Slug Tiếng Việt' }, MOCK_SECRET),
     );
     expect(badSlugRes.status).toBe(400);
 
     const missingSlugRes = await POST(
-      makeRequest({ categorySlug: 'review-khu-vuc' }, process.env.REVALIDATE_SECRET),
+      makeRequest({ categorySlug: 'review-khu-vuc' }, MOCK_SECRET),
     );
     expect(missingSlugRes.status).toBe(400);
     expect(revalidatePathMock).not.toHaveBeenCalled();
@@ -108,7 +102,7 @@ describe('POST /api/revalidate', () => {
 
   it('revalidates /, /bai-viet/[slug], and /sitemap.xml for minimal payload', async () => {
     const response = await POST(
-      makeRequest({ slug: 'review-homestay-da-nang' }, process.env.REVALIDATE_SECRET),
+      makeRequest({ slug: 'review-homestay-da-nang' }, MOCK_SECRET),
     );
 
     expect(response.status).toBe(200);
@@ -133,7 +127,7 @@ describe('POST /api/revalidate', () => {
           oldSlug: 'homestay-my-khe-cu',
           categorySlug: 'review-khu-vuc',
         },
-        process.env.REVALIDATE_SECRET,
+        MOCK_SECRET,
       ),
     );
 
