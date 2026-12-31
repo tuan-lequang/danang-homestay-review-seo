@@ -48,13 +48,13 @@ export function Pagination({
   return (
     <nav
       aria-label="Phân trang bài viết"
-      className="mt-12 flex items-center justify-between gap-4 border-t border-border pt-8"
+      className="mt-14 flex items-center justify-between gap-4 border-t border-border pt-8"
     >
       {hasPrevPage ? (
         <Link
           href={prevHref}
           rel="prev"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ocean hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+          className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span aria-hidden="true">←</span>
           <span>Trang trước</span>
@@ -62,20 +62,22 @@ export function Pagination({
       ) : (
         <span
           aria-disabled="true"
-          className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg border border-border/70 bg-surface-muted px-4 py-2 text-sm font-medium text-ink-muted/60"
+          className="inline-flex cursor-not-allowed items-center gap-2 rounded-sm border border-border/70 bg-surface-muted px-4 py-2 text-sm font-medium text-ink-muted/60"
         >
           <span aria-hidden="true">←</span>
           <span>Trang trước</span>
         </span>
       )}
 
-      <span className="text-sm font-medium text-ink-muted">Trang {currentPage}</span>
+      <span className="text-xs font-medium tracking-wide text-ink-muted uppercase">
+        Trang {currentPage}
+      </span>
 
       {hasNextPage ? (
         <Link
           href={nextHref}
           rel="next"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ocean hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+          className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span>Trang sau</span>
           <span aria-hidden="true">→</span>
@@ -83,7 +85,7 @@ export function Pagination({
       ) : (
         <span
           aria-disabled="true"
-          className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg border border-border/70 bg-surface-muted px-4 py-2 text-sm font-medium text-ink-muted/60"
+          className="inline-flex cursor-not-allowed items-center gap-2 rounded-sm border border-border/70 bg-surface-muted px-4 py-2 text-sm font-medium text-ink-muted/60"
         >
           <span>Trang sau</span>
           <span aria-hidden="true">→</span>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Be_Vietnam_Pro, Lora } from 'next/font/google';
+import { Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { SiteFooter } from '@/components/layout/site-footer';
@@ -13,17 +13,16 @@ import {
 } from '@/lib/site-config';
 import './globals.css';
 
-const lora = Lora({
+const newsreader = Newsreader({
   subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600', '700'],
-  variable: '--font-lora',
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
   display: 'swap',
 });
 
-const beVietnamPro = Be_Vietnam_Pro({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-be-vietnam-pro',
+  variable: '--font-plus-jakarta-sans',
   display: 'swap',
 });
 
@@ -66,11 +65,11 @@ export default async function RootLayout({
   const categories = await getNavCategories();
 
   return (
-    <html lang="vi" className={`${lora.variable} ${beVietnamPro.variable}`}>
+    <html lang="vi" className={`${newsreader.variable} ${plusJakartaSans.variable}`}>
       <body className="min-h-screen bg-canvas text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ocean focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Bỏ qua đến nội dung chính
         </a>

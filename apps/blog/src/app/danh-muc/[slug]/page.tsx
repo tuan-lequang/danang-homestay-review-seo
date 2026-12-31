@@ -14,7 +14,11 @@ import {
 } from '@/lib/blog-data';
 import { resolveSafeRedirectTarget } from '@/lib/redirects';
 import { buildCategoryBreadcrumbJsonLd, buildCategoryMetadata } from '@/lib/seo';
-import { buildCategoryPath, getSiteUrl } from '@/lib/site-config';
+import {
+  buildCategoryPath,
+  getCategoryNavLabel,
+  getSiteUrl,
+} from '@/lib/site-config';
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -100,7 +104,7 @@ export default async function CategoryPage({
   const breadcrumbJsonLd = buildCategoryBreadcrumbJsonLd(category, siteUrl);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <JsonLd data={breadcrumbJsonLd} />
 
       <Breadcrumbs
@@ -111,19 +115,21 @@ export default async function CategoryPage({
       />
 
       <header className="border-b border-border pb-8">
-        <p className="text-xs font-semibold tracking-widest text-ocean uppercase">Chuyên mục</p>
-        <h1 className="mt-2 font-serif text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
+        <p className="text-[11px] font-medium tracking-[0.16em] text-accent uppercase">
+          Chuyên mục
+        </p>
+        <h1 className="mt-2.5 font-serif text-3xl leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-4xl">
           {category.name}
         </h1>
         {category.description ? (
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
             {category.description}
           </p>
         ) : null}
 
         <nav
           aria-label="Chuyển nhanh chuyên mục"
-          className="no-scrollbar mt-6 flex flex-nowrap items-center gap-2 overflow-x-auto py-0.5"
+          className="no-scrollbar mt-6 flex flex-nowrap items-center gap-5 overflow-x-auto border-t border-border/70 pt-4"
         >
           {categories.map((item) => {
             const isActive = item.slug === category.slug;
@@ -132,20 +138,20 @@ export default async function CategoryPage({
                 key={item.slug}
                 href={buildCategoryPath(item.slug)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean ${
+                className={`shrink-0 whitespace-nowrap text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isActive
-                    ? 'border-ocean bg-ocean text-white'
-                    : 'border-border bg-surface text-ink-muted hover:border-ocean hover:text-ocean'
+                    ? 'font-medium text-accent underline decoration-accent underline-offset-4'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                {item.name}
+                {getCategoryNavLabel(item.slug, item.name)}
               </Link>
             );
           })}
         </nav>
       </header>
 
-      <section aria-label={`Danh sách bài viết ${category.name}`} className="pt-9">
+      <section aria-label={`Danh sách bài viết ${category.name}`} className="pt-10">
         <Suspense
           key={`${category.slug}-${page}`}
           fallback={<PostCardGridSkeleton count={6} />}

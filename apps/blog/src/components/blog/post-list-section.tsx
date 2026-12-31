@@ -9,6 +9,7 @@ interface PostListSectionProps {
   currentPage: number;
   hasPrevPage: boolean;
   hasNextPage: boolean;
+  showEditorialLead?: boolean;
   extraQuery?: Record<string, string | undefined>;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -22,6 +23,7 @@ export function PostListSection({
   currentPage,
   hasPrevPage,
   hasNextPage,
+  showEditorialLead = false,
   extraQuery,
   emptyTitle = 'Chưa có bài viết nào trong mục này',
   emptyDescription = 'Các bài đánh giá homestay Đà Nẵng mới sẽ sớm được cập nhật. Bạn có thể quay lại trang chủ để khám phá các khu vực khác.',
@@ -43,13 +45,28 @@ export function PostListSection({
     );
   }
 
+  const leadPost = showEditorialLead ? posts[0] : undefined;
+  const gridPosts = leadPost ? posts.slice(1) : posts;
+
   return (
     <div>
-      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post, index) => (
-          <PostCard key={post.id} post={post} priority={currentPage === 1 && index < 2} />
-        ))}
-      </div>
+      {leadPost ? (
+        <div className={gridPosts.length > 0 ? 'mb-12 border-b border-border pb-12' : undefined}>
+          <PostCard post={leadPost} variant="lead" priority />
+        </div>
+      ) : null}
+
+      {gridPosts.length > 0 ? (
+        <div className="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+          {gridPosts.map((post, index) => (
+            <PostCard
+              key={post.id}
+              post={post}
+              priority={!leadPost && currentPage === 1 && index < 2}
+            />
+          ))}
+        </div>
+      ) : null}
 
       <Pagination
         basePath={basePath}

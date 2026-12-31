@@ -11,12 +11,12 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
   }
 
   const listContent = (
-    <ol className="space-y-2 text-sm">
+    <ol className="space-y-2.5 text-sm">
       {items.map((item) => (
-        <li key={item.id} className={item.level === 3 ? 'pl-4' : undefined}>
+        <li key={item.id} className={item.level === 3 ? 'pl-3.5' : undefined}>
           <a
             href={`#${item.id}`}
-            className={`block leading-snug transition-colors hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean ${
+            className={`block leading-snug transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               item.level === 2 ? 'font-medium text-ink' : 'text-xs text-ink-muted'
             }`}
           >
@@ -29,16 +29,16 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
 
   if (variant === 'mobile') {
     return (
-      <details className="mb-8 rounded-xl border border-border bg-surface-muted/70 p-4 lg:hidden">
-        <summary className="cursor-pointer list-none font-serif text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean">
+      <details className="mb-8 rounded-sm border border-border bg-surface-muted/70 px-4 py-3.5 lg:hidden">
+        <summary className="cursor-pointer list-none text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <span className="flex items-center justify-between gap-2">
             <span>Mục lục bài viết ({items.length})</span>
-            <span aria-hidden="true" className="text-xs font-normal text-ocean">
-              Xem nhanh
+            <span aria-hidden="true" className="text-xs font-normal text-accent">
+              Mở rộng
             </span>
           </span>
         </summary>
-        <nav aria-label="Mục lục bài viết" className="mt-3 border-t border-border pt-3">
+        <nav aria-label="Mục lục bài viết" className="mt-3.5 border-t border-border pt-3.5">
           {listContent}
         </nav>
       </details>
@@ -47,9 +47,11 @@ export function TableOfContents({ items, variant }: TableOfContentsProps) {
 
   return (
     <aside className="hidden lg:block" aria-label="Mục lục bài viết">
-      <div className="sticky top-24 rounded-xl border border-border bg-surface p-5">
-        <p className="font-serif text-sm font-bold tracking-tight text-ink">Mục lục bài viết</p>
-        <nav aria-label="Mục lục bài viết" className="mt-3.5 border-t border-border pt-3.5">
+      <div className="sticky top-24 border-l border-border pl-5">
+        <p className="text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
+          Mục lục
+        </p>
+        <nav aria-label="Mục lục bài viết" className="mt-4">
           {listContent}
         </nav>
       </div>

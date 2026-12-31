@@ -5,6 +5,7 @@ export interface NavCategoryItem {
 }
 
 export const SITE_NAME = 'Review Homestay Đà Nẵng';
+export const SITE_WORDMARK = 'Đà Nẵng Homestay';
 export const SITE_TAGLINE = 'Cẩm nang trải nghiệm & đánh giá homestay Đà Nẵng thực tế';
 export const SITE_DESCRIPTION =
   'Review homestay Đà Nẵng chi tiết theo khu vực Mỹ Khê, An Thượng, Sơn Trà, Hải Châu cùng bảng giá thực tế, ưu nhược điểm và kinh nghiệm đặt phòng.';
@@ -17,6 +18,17 @@ export const CATEGORY_SLUG_ORDER = [
   'gia-re-view-dep',
   'cam-nang-review',
 ] as const;
+
+export const CATEGORY_NAV_LABELS: Readonly<Record<string, string>> = {
+  'review-khu-vuc': 'Khu vực',
+  'theo-nhu-cau': 'Theo nhu cầu',
+  'gia-re-view-dep': 'Giá rẻ & View',
+  'cam-nang-review': 'Cẩm nang',
+};
+
+export function getCategoryNavLabel(slug: string, fallbackName: string): string {
+  return CATEGORY_NAV_LABELS[slug] ?? fallbackName;
+}
 
 export const DEFAULT_CATEGORIES: readonly NavCategoryItem[] = [
   {

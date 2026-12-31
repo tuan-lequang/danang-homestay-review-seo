@@ -5,19 +5,13 @@ import { PostListSection } from '@/components/blog/post-list-section';
 import { TagFilterBar } from '@/components/blog/tag-filter-bar';
 import { PostCardGridSkeleton } from '@/components/ui/state-blocks';
 import {
-  getBlogCategories,
   getBlogTags,
   getPaginatedPublishedPosts,
   parsePageParam,
   parseSingleQueryParam,
 } from '@/lib/blog-data';
 import { buildHomeMetadata } from '@/lib/seo';
-import {
-  buildCategoryPath,
-  getSiteUrl,
-  SITE_NAME,
-  SITE_TAGLINE,
-} from '@/lib/site-config';
+import { getSiteUrl, SITE_NAME, SITE_TAGLINE } from '@/lib/site-config';
 
 interface HomePageProps {
   searchParams: Promise<{
@@ -61,6 +55,8 @@ async function HomePostListLoader({
     page,
   });
 
+  const showEditorialLead = page === 1 && !activeTagSlug;
+
   return (
     <PostListSection
       posts={paginated.posts}
@@ -68,6 +64,7 @@ async function HomePostListLoader({
       currentPage={paginated.page}
       hasPrevPage={paginated.hasPrevPage}
       hasNextPage={paginated.hasNextPage}
+      showEditorialLead={showEditorialLead}
       extraQuery={activeTagSlug ? { tag: activeTagSlug } : undefined}
       emptyTitle={
         activeTagSlug
@@ -88,72 +85,56 @@ export default async function BlogHomePage({ searchParams }: HomePageProps) {
   const page = parsePageParam(resolvedSearchParams.page);
   const activeTagSlug = parseSingleQueryParam(resolvedSearchParams.tag);
 
-  const [categories, tags] = await Promise.all([getBlogCategories(), getBlogTags()]);
+  const tags = await getBlogTags();
 
   const activeTag = activeTagSlug
     ? tags.find((item) => item.slug === activeTagSlug) ?? null
     : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-      <section className="border-b border-border pb-8">
-        <p className="text-xs font-semibold tracking-widest text-ocean uppercase">
-          Tạp chí lưu trú Đà Nẵng
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="pb-6">
+        <p className="text-[11px] font-medium tracking-[0.16em] text-accent uppercase">
+          Đà Nẵng · Đánh giá lưu trú độc lập
         </p>
-        <h1 className="mt-2.5 max-w-3xl font-serif text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2.5 max-w-3xl font-serif text-3xl leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem]">
           {SITE_NAME}
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
-          {SITE_TAGLINE} — tổng hợp đánh giá chân thực quanh Mỹ Khê, An Thượng, Sơn Trà và trung
-          tâm Hải Châu giúp bạn chọn đúng chỗ ở ưng ý.
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          {SITE_TAGLINE} — chọn lọc kỹ theo từng khu vực từ biển Mỹ Khê, phố Tây An Thượng đến bán
+          đảo Sơn Trà và trung tâm Hải Châu.
         </p>
-
-        <nav
-          aria-label="Khám phá theo 4 chuyên mục chính"
-          className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {categories.map((category) => (
-            <Link
-              key={category.slug}
-              href={buildCategoryPath(category.slug)}
-              className="group rounded-xl border border-border bg-surface p-4 transition-colors hover:border-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
-            >
-              <span className="block font-serif text-base font-bold text-ink transition-colors group-hover:text-ocean">
-                {category.name}
-              </span>
-              {category.description ? (
-                <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-ink-muted">
-                  {category.description}
-                </span>
-              ) : null}
-            </Link>
-          ))}
-        </nav>
-
-        <TagFilterBar tags={tags} activeTagSlug={activeTagSlug} />
       </section>
 
-      <section aria-labelledby="latest-posts-heading" className="pt-9">
-        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
-          <h2
-            id="latest-posts-heading"
-            className="font-serif text-2xl font-bold tracking-tight text-ink"
-          >
-            {activeTag
-              ? `Bài review chủ đề #${activeTag.name}`
-              : activeTagSlug
-                ? `Bài review chủ đề #${activeTagSlug}`
-                : 'Bài review mới nhất'}
-          </h2>
-          {activeTagSlug ? (
-            <Link
-              href="/"
-              className="text-sm font-medium text-ocean transition-colors hover:text-ocean-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+      <TagFilterBar tags={tags} activeTagSlug={activeTagSlug} />
+
+      <section aria-labelledby="latest-posts-heading" className="pt-10">
+        {activeTagSlug || page > 1 ? (
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+            <h2
+              id="latest-posts-heading"
+              className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink"
             >
-              Xóa bộ lọc chủ đề
-            </Link>
-          ) : null}
-        </div>
+              {activeTag
+                ? `Chủ đề: ${activeTag.name}`
+                : activeTagSlug
+                  ? `Chủ đề: ${activeTagSlug}`
+                  : `Bài review mới nhất — Trang ${page}`}
+            </h2>
+            {activeTagSlug ? (
+              <Link
+                href="/"
+                className="text-xs font-medium tracking-wide text-accent uppercase transition-colors hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Xóa bộ lọc
+              </Link>
+            ) : null}
+          </div>
+        ) : (
+          <h2 id="latest-posts-heading" className="sr-only">
+            Bài review homestay Đà Nẵng nổi bật và mới nhất
+          </h2>
+        )}
 
         <Suspense
           key={`${activeTagSlug ?? 'all'}-${page}`}
