@@ -61,19 +61,23 @@ const SUGGESTED_KEYWORDS: readonly string[] = [
   'kinh nghiệm đặt homestay đà nẵng không bị hớ',
 ];
 
-function getStatusBadge(status: SeoLengthStatus): { text: string; colorClass: string; barClass: string } {
+function getStatusBadge(status: SeoLengthStatus): {
+  text: string;
+  colorClass: string;
+  barClass: string;
+} {
   switch (status) {
     case 'optimal':
       return {
         text: 'Tối ưu',
         colorClass: 'text-cms-success',
-        barClass: 'bg-cms-success',
+        barClass: 'bg-cms-success-dot',
       };
     case 'too_short':
       return {
         text: 'Hơi ngắn',
         colorClass: 'text-cms-warning',
-        barClass: 'bg-amber-500',
+        barClass: 'bg-cms-warning-dot',
       };
     case 'too_long':
       return {
@@ -86,7 +90,7 @@ function getStatusBadge(status: SeoLengthStatus): { text: string; colorClass: st
       return {
         text: 'Chưa nhập',
         colorClass: 'text-cms-soft',
-        barClass: 'bg-slate-300',
+        barClass: 'bg-zinc-300',
       };
   }
 }
@@ -212,37 +216,37 @@ export function SeoPanel({
   ).slice(0, 168);
 
   const slugChangedAfterPublish =
-    wasEverPublished && Boolean(initialSlug) && slug.trim().length > 0 && slug.trim() !== initialSlug;
+    wasEverPublished &&
+    Boolean(initialSlug) &&
+    slug.trim().length > 0 &&
+    slug.trim() !== initialSlug;
 
   return (
-    <section className="rounded-2xl border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-sm)]">
-      <div className="flex items-center justify-between gap-2 border-b border-cms-border pb-3.5">
-        <div>
-          <h2 className="text-sm font-bold text-cms-ink">Cấu hình SEO &amp; Google Preview</h2>
-          <p className="mt-0.5 text-xs text-cms-muted">
-            Tối ưu hiển thị tìm kiếm trước khi xuất bản
-          </p>
-        </div>
-        <Globe className="h-4 w-4 text-cms-brand" aria-hidden="true" />
+    <section className="rounded-lg border border-cms-border bg-cms-surface p-4">
+      <div className="flex items-center justify-between gap-2 border-b border-cms-border pb-2.5">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-cms-muted">
+          Cấu hình SEO &amp; SERP Preview
+        </h2>
+        <Globe className="h-3.5 w-3.5 text-cms-accent" aria-hidden="true" />
       </div>
 
-      <div className="mt-4 space-y-4">
+      <div className="mt-3.5 space-y-4">
         {/* URL Slug */}
         <div>
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="post-slug" className="text-xs font-semibold text-cms-ink">
+            <label htmlFor="post-slug" className="text-xs font-medium text-cms-ink">
               URL Slug <span className="text-cms-danger">*</span>
             </label>
             <button
               type="button"
               onClick={onRegenerateSlug}
-              className="text-xs font-medium text-cms-brand hover:underline"
+              className="text-[11px] font-medium text-cms-accent hover:underline"
             >
               Tạo từ tiêu đề
             </button>
           </div>
-          <div className="mt-1.5 flex overflow-hidden rounded-xl border border-cms-border bg-cms-surface focus-within:border-cms-brand focus-within:ring-2 focus-within:ring-cms-brand/20">
-            <span className="flex items-center bg-cms-surface-subtle px-2.5 font-mono text-xs text-cms-muted">
+          <div className="mt-1.5 flex overflow-hidden rounded-md border border-cms-border bg-cms-surface focus-within:border-cms-accent focus-within:ring-1 focus-within:ring-cms-accent">
+            <span className="flex items-center border-r border-cms-border bg-cms-sidebar px-2 font-mono text-[11px] text-cms-muted">
               /bai-viet/
             </span>
             <input
@@ -251,18 +255,17 @@ export function SeoPanel({
               value={slug}
               onChange={(e) => onSlugChange(e.target.value)}
               placeholder="review-homestay-my-khe-da-nang"
-              className="min-w-0 flex-1 px-2.5 py-2 font-mono text-xs text-cms-ink focus:outline-none"
+              className="min-w-0 flex-1 px-2.5 py-1.5 font-mono text-xs text-cms-ink focus:outline-none"
             />
           </div>
           {fieldErrors.slug ? (
             <p className="mt-1 text-xs text-cms-danger">{fieldErrors.slug}</p>
           ) : null}
           {slugChangedAfterPublish ? (
-            <div className="mt-2 flex items-start gap-2 rounded-xl border border-cms-brand-border bg-cms-brand-soft p-2.5 text-xs text-cms-brand">
+            <div className="mt-2 flex items-start gap-2 rounded-md border border-cms-accent-border bg-cms-accent-soft p-2.5 text-[11px] text-cms-accent">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
-                Đổi URL của bài đã xuất bản sẽ tự động tạo chuyển hướng{' '}
-                <strong>301 Redirect</strong> từ{' '}
+                Đổi URL của bài đã xuất bản sẽ tự động tạo <strong>301 Redirect</strong> từ{' '}
                 <code className="font-mono">/bai-viet/{initialSlug}</code> sang{' '}
                 <code className="font-mono">{publicPath}</code>.
               </span>
@@ -272,7 +275,7 @@ export function SeoPanel({
 
         {/* Target Keyword */}
         <div>
-          <label htmlFor="post-target-keyword" className="block text-xs font-semibold text-cms-ink">
+          <label htmlFor="post-target-keyword" className="block text-xs font-medium text-cms-ink">
             Từ khóa mục tiêu (<code className="font-mono font-normal">target_keyword</code>)
           </label>
           <input
@@ -283,7 +286,7 @@ export function SeoPanel({
             onChange={(e) => onTargetKeywordChange(e.target.value)}
             maxLength={160}
             placeholder="VD: homestay gần biển mỹ khê đà nẵng"
-            className="mt-1.5 w-full rounded-xl border border-cms-border bg-cms-surface px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none focus:ring-2 focus:ring-cms-brand/20"
+            className="mt-1.5 w-full rounded-md border border-cms-border bg-cms-surface px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
           <datalist id="danang-target-keywords">
             {SUGGESTED_KEYWORDS.map((kw) => (
@@ -298,19 +301,16 @@ export function SeoPanel({
           {conflicts.length > 0 ? (
             <div
               role="status"
-              className="mt-2 rounded-xl border border-amber-300 bg-cms-warning-soft p-3 text-xs text-cms-warning"
+              className="mt-2 rounded-md border border-amber-200 bg-cms-warning-soft p-2.5 text-xs text-cms-warning"
             >
               <div className="flex items-start gap-2">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold">
-                    Cảnh báo trùng từ khóa mục tiêu (Keyword Cannibalization)
-                  </p>
+                  <p className="font-semibold">Cảnh báo trùng từ khóa (Keyword Cannibalization)</p>
                   <p className="mt-0.5 leading-relaxed">
-                    Từ khóa này đang được dùng cho bài viết đã xuất bản khác. Nên chọn từ khóa
-                    khác để tránh tự cạnh tranh thứ hạng trên Google:
+                    Từ khóa này đã gắn cho bài viết đã xuất bản khác:
                   </p>
-                  <ul className="mt-1.5 space-y-1">
+                  <ul className="mt-1 space-y-0.5">
                     {conflicts.map((item) => (
                       <li key={item.id}>
                         <Link
@@ -329,7 +329,7 @@ export function SeoPanel({
           ) : null}
 
           {targetKeyword.trim().length > 0 ? (
-            <div className="mt-2.5 grid grid-cols-1 gap-1.5 rounded-xl bg-cms-bg p-2.5 text-xs">
+            <div className="mt-2 grid grid-cols-1 gap-1 rounded-md border border-cms-border bg-cms-sidebar p-2.5 text-[11px]">
               <KeywordChecklistItem
                 checked={Boolean(evaluation.keywordInMetaTitle)}
                 label="Từ khóa xuất hiện trong Meta Title"
@@ -349,13 +349,15 @@ export function SeoPanel({
         {/* Meta Title */}
         <div>
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="post-meta-title" className="text-xs font-semibold text-cms-ink">
+            <label htmlFor="post-meta-title" className="text-xs font-medium text-cms-ink">
               Meta Title <span className="text-cms-danger">*</span>
             </label>
             <button
               type="button"
-              onClick={() => onMetaTitleChange(title.trim().slice(0, SEO_LIMITS.META_TITLE_MAX_HARD))}
-              className="inline-flex items-center gap-1 text-xs font-medium text-cms-brand hover:underline"
+              onClick={() =>
+                onMetaTitleChange(title.trim().slice(0, SEO_LIMITS.META_TITLE_MAX_HARD))
+              }
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-cms-accent hover:underline"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Lấy từ tiêu đề</span>
@@ -368,14 +370,14 @@ export function SeoPanel({
             onChange={(e) => onMetaTitleChange(e.target.value)}
             maxLength={SEO_LIMITS.META_TITLE_MAX_HARD}
             placeholder="Khuyến nghị 50–60 ký tự, có chứa từ khóa chính"
-            className="mt-1.5 w-full rounded-xl border border-cms-border bg-cms-surface px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none focus:ring-2 focus:ring-cms-brand/20"
+            className="mt-1.5 w-full rounded-md border border-cms-border bg-cms-surface px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
-          <div className="mt-1.5 flex items-center justify-between text-xs">
-            <span className={titleStatus.colorClass}>
-              {evaluation.metaTitle.length} ký tự · {titleStatus.text} (khuyến nghị 50–60)
+          <div className="mt-1 flex items-center justify-between text-[11px]">
+            <span className={`tabular-nums ${titleStatus.colorClass}`}>
+              {evaluation.metaTitle.length} ký tự · {titleStatus.text} (50–60)
             </span>
           </div>
-          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-cms-surface-subtle">
+          <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-cms-surface-hover">
             <div
               className={`h-full transition-all ${titleStatus.barClass}`}
               style={{ width: `${titleProgress}%` }}
@@ -389,7 +391,7 @@ export function SeoPanel({
         {/* Meta Description */}
         <div>
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="post-meta-description" className="text-xs font-semibold text-cms-ink">
+            <label htmlFor="post-meta-description" className="text-xs font-medium text-cms-ink">
               Meta Description <span className="text-cms-danger">*</span>
             </label>
             <button
@@ -399,7 +401,7 @@ export function SeoPanel({
                   excerpt.trim().slice(0, SEO_LIMITS.META_DESCRIPTION_MAX_HARD),
                 )
               }
-              className="inline-flex items-center gap-1 text-xs font-medium text-cms-brand hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-cms-accent hover:underline"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Lấy từ mô tả ngắn</span>
@@ -411,15 +413,15 @@ export function SeoPanel({
             value={metaDescription}
             onChange={(e) => onMetaDescriptionChange(e.target.value)}
             maxLength={SEO_LIMITS.META_DESCRIPTION_MAX_HARD}
-            placeholder="Khuyến nghị 140–160 ký tự, tóm tắt giá trị bài review để thu hút người đọc click..."
-            className="mt-1.5 w-full rounded-xl border border-cms-border bg-cms-surface px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none focus:ring-2 focus:ring-cms-brand/20"
+            placeholder="Khuyến nghị 140–160 ký tự, tóm tắt giá trị bài review để thu hút click..."
+            className="mt-1.5 w-full rounded-md border border-cms-border bg-cms-surface px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
-          <div className="mt-1 flex items-center justify-between text-xs">
-            <span className={descStatus.colorClass}>
-              {evaluation.metaDescription.length} ký tự · {descStatus.text} (khuyến nghị 140–160)
+          <div className="mt-1 flex items-center justify-between text-[11px]">
+            <span className={`tabular-nums ${descStatus.colorClass}`}>
+              {evaluation.metaDescription.length} ký tự · {descStatus.text} (140–160)
             </span>
           </div>
-          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-cms-surface-subtle">
+          <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-cms-surface-hover">
             <div
               className={`h-full transition-all ${descStatus.barClass}`}
               style={{ width: `${descProgress}%` }}
@@ -431,51 +433,51 @@ export function SeoPanel({
         </div>
 
         {missingInlineAltCount > 0 ? (
-          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-cms-warning-soft p-2.5 text-xs text-cms-warning">
+          <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-cms-warning-soft p-2.5 text-[11px] text-cms-warning">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>
+            <span className="tabular-nums">
               Phát hiện {missingInlineAltCount} ảnh trong nội dung chưa có thuộc tính{' '}
-              <code className="font-mono">alt</code>. Hãy bổ sung để đạt chuẩn SEO hình ảnh.
+              <code className="font-mono">alt</code>.
             </span>
           </div>
         ) : null}
 
         {/* Google SERP Preview */}
-        <div className="rounded-xl border border-cms-border bg-cms-bg p-3.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-cms-soft">
+        <div className="rounded-md border border-cms-border bg-cms-sidebar p-3">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-cms-soft">
             Google SERP Preview
           </p>
-          <div className="mt-2 rounded-lg border border-cms-border bg-white p-3.5">
+          <div className="mt-2 rounded-md border border-cms-border bg-white p-3">
             <p className="truncate text-xs text-[#202124]">
               {serpHost}
               <span className="text-[#4d5156]">{publicPath}</span>
             </p>
-            <p className="mt-1 line-clamp-2 text-[17px] font-medium leading-snug text-[#1a0dab]">
+            <p className="mt-1 line-clamp-2 text-[16px] font-medium leading-snug text-[#1a0dab]">
               {serpTitle}
             </p>
-            <p className="mt-1 line-clamp-3 text-[13px] leading-relaxed text-[#4d5156]">
+            <p className="mt-1 line-clamp-3 text-[12.5px] leading-relaxed text-[#4d5156]">
               {serpDescription}
             </p>
           </div>
         </div>
 
         {/* Advanced Canonical URL */}
-        <div className="border-t border-cms-border pt-3">
+        <div className="border-t border-cms-border pt-2.5">
           <button
             type="button"
             onClick={() => setShowAdvanced((prev) => !prev)}
             className="flex w-full items-center justify-between text-xs font-medium text-cms-muted hover:text-cms-ink"
           >
-            <span>Tùy chọn SEO nâng cao (Canonical URL)</span>
+            <span>Tùy chọn nâng cao (Canonical URL)</span>
             {showAdvanced ? (
-              <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             )}
           </button>
           {showAdvanced ? (
-            <div className="mt-2.5">
-              <label htmlFor="post-canonical-url" className="block text-xs font-medium text-cms-ink">
+            <div className="mt-2">
+              <label htmlFor="post-canonical-url" className="block text-[11px] font-medium text-cms-ink">
                 Canonical URL (để trống để tự sinh theo Blog)
               </label>
               <input
@@ -484,7 +486,7 @@ export function SeoPanel({
                 value={canonicalUrl}
                 onChange={(e) => onCanonicalUrlChange(e.target.value)}
                 placeholder={`${blogUrl}${publicPath}`}
-                className="mt-1 w-full rounded-xl border border-cms-border bg-cms-surface px-3 py-2 text-xs text-cms-ink focus:border-cms-brand focus:outline-none"
+                className="mt-1 w-full rounded-md border border-cms-border bg-cms-surface px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none"
               />
               {fieldErrors.canonicalUrl ? (
                 <p className="mt-1 text-xs text-cms-danger">{fieldErrors.canonicalUrl}</p>
