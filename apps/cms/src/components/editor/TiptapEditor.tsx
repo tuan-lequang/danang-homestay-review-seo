@@ -1,6 +1,6 @@
 'use client';
 
-import { isSafeHttpOrRelativeUrl } from '@danang/shared';
+import { hasNonEmptyHtmlText, isSafeHttpOrRelativeUrl } from '@danang/shared';
 import ImageExtension from '@tiptap/extension-image';
 import LinkExtension from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
@@ -8,6 +8,7 @@ import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import {
   Bold,
+  FileCode2,
   Heading2,
   Heading3,
   Image as ImageIcon,
@@ -22,6 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { REVIEW_TEMPLATE_HTML } from '@/components/editor/review-template';
 import {
   MediaPickerModal,
   type SelectedMediaPayload,
@@ -49,6 +51,7 @@ export function buildLinkRel(options: {
 export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
   const [imageModalOpen, setImageModalOpen] = useState(false);
   const [linkDialogOpen, setLinkDialogOpen] = useState(false);
+  const [templateConfirmOpen, setTemplateConfirmOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const [openInNewTab, setOpenInNewTab] = useState(false);
   const [isAffiliate, setIsAffiliate] = useState(false);
@@ -81,13 +84,13 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
       }),
       Placeholder.configure({
         placeholder:
-          'Bắt đầu viết bài review homestay tại đây... Dùng H2, H3 chia rõ vị trí, tiện ích, mức giá và đánh giá thực tế.',
+          'Bắt đầu viết bài review homestay tại đây... Hoặc bấm "Khung Review" trên thanh công cụ để chèn bố cục chuẩn.',
       }),
     ],
     content: value,
     editorProps: {
       attributes: {
-        class: 'cms-prose min-h-[380px] px-5 py-4 focus:outline-none',
+        class: 'cms-prose min-h-[420px] px-5 py-5 focus:outline-none',
       },
     },
     onUpdate: ({ editor: current }) => {
@@ -114,6 +117,7 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
     const relStr = attrs.rel ?? '';
     setIsAffiliate(relStr.includes('sponsored') || relStr.includes('nofollow'));
     setLinkError(null);
+    setTemplateConfirmOpen(false);
     setLinkDialogOpen(true);
   }
 
@@ -164,13 +168,40 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
       .run();
   }
 
+  function handleTemplateButtonClick() {
+    if (!editor) return;
+    const hasContent = !editor.isEmpty && hasNonEmptyHtmlText(editor.getHTML());
+    if (!hasContent) {
+      editor.chain().focus().setContent(REVIEW_TEMPLATE_HTML, true).run();
+      return;
+    }
+    setLinkDialogOpen(false);
+    setTemplateConfirmOpen(true);
+  }
+
+  function handleAppendTemplate() {
+    if (!editor) return;
+    editor
+      .chain()
+      .focus()
+      .insertContentAt(editor.state.doc.content.size, REVIEW_TEMPLATE_HTML)
+      .run();
+    setTemplateConfirmOpen(false);
+  }
+
+  function handleReplaceWithTemplate() {
+    if (!editor) return;
+    editor.chain().focus().setContent(REVIEW_TEMPLATE_HTML, true).run();
+    setTemplateConfirmOpen(false);
+  }
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-cms-border bg-cms-surface shadow-[var(--cms-shadow-sm)]">
+    <div className="overflow-hidden rounded-lg border border-cms-border bg-cms-surface">
       {/* Toolbar */}
       <div
         role="toolbar"
         aria-label="Thanh công cụ soạn thảo bài viết"
-        className="flex flex-wrap items-center gap-1 border-b border-cms-border bg-cms-bg px-3 py-2"
+        className="flex flex-wrap items-center gap-1 border-b border-cms-border bg-cms-sidebar px-2.5 py-2"
       >
         <ToolbarButton
           label="Tiêu đề mục H2"
@@ -190,7 +221,7 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
           <Heading3 className="h-4 w-4" aria-hidden="true" />
         </ToolbarButton>
 
-        <span className="mx-1 h-5 w-px bg-cms-border" aria-hidden="true" />
+        <span className="mx-1 h-4 w-px bg-cms-border" aria-hidden="true" />
 
         <ToolbarButton
           label="In đậm"
@@ -210,7 +241,7 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
           <Italic className="h-4 w-4" aria-hidden="true" />
         </ToolbarButton>
 
-        <span className="mx-1 h-5 w-px bg-cms-border" aria-hidden="true" />
+        <span className="mx-1 h-4 w-px bg-cms-border" aria-hidden="true" />
 
         <ToolbarButton
           label="Danh sách gạch đầu dòng"
@@ -239,7 +270,7 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
           <Quote className="h-4 w-4" aria-hidden="true" />
         </ToolbarButton>
 
-        <span className="mx-1 h-5 w-px bg-cms-border" aria-hidden="true" />
+        <span className="mx-1 h-4 w-px bg-cms-border" aria-hidden="true" />
 
         <ToolbarButton
           label="Chèn hoặc sửa liên kết"
@@ -265,13 +296,24 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
           type="button"
           disabled={!editor}
           onClick={() => setImageModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-cms-brand-border bg-cms-brand-soft px-2.5 py-1.5 text-xs font-semibold text-cms-brand transition hover:bg-teal-100 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-md border border-cms-border bg-cms-surface px-2.5 py-1 text-xs font-medium text-cms-ink transition hover:bg-cms-surface-hover disabled:opacity-50"
         >
-          <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <ImageIcon className="h-3.5 w-3.5 text-cms-muted" aria-hidden="true" />
           <span>Chèn ảnh</span>
         </button>
 
-        <div className="ml-auto flex items-center gap-1">
+        <button
+          type="button"
+          disabled={!editor}
+          onClick={handleTemplateButtonClick}
+          title="Chèn khung bài review homestay chuẩn (Thông tin nhanh, Tiêu chí, Đánh giá & Kinh nghiệm)"
+          className="inline-flex items-center gap-1.5 rounded-md border border-cms-accent-border bg-cms-accent-soft px-2.5 py-1 text-xs font-medium text-cms-accent transition hover:bg-[#faeae2] disabled:opacity-50"
+        >
+          <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Chèn khung Review chuẩn</span>
+        </button>
+
+        <div className="ml-auto flex items-center gap-0.5">
           <ToolbarButton
             label="Hoàn tác"
             active={false}
@@ -291,24 +333,61 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
         </div>
       </div>
 
+      {/* Non-destructive confirmation bar when inserting Review Template into non-empty content */}
+      {templateConfirmOpen ? (
+        <div
+          role="region"
+          aria-label="Xác nhận chèn khung Review chuẩn"
+          className="flex flex-col gap-2.5 border-b border-cms-accent-border bg-cms-accent-soft/70 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="text-xs text-cms-ink">
+            Trình soạn thảo đang có nội dung. Chọn <strong>Chèn vào cuối bài</strong> để giữ nguyên
+            những gì bạn đang viết.
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleAppendTemplate}
+              className="rounded-md bg-cms-primary px-3 py-1.5 text-xs font-medium text-white hover:bg-cms-primary-hover"
+            >
+              Chèn vào cuối bài
+            </button>
+            <button
+              type="button"
+              onClick={handleReplaceWithTemplate}
+              className="rounded-md border border-red-200 bg-cms-surface px-2.5 py-1.5 text-xs font-medium text-cms-danger hover:bg-cms-danger-soft"
+            >
+              Thay thế nội dung
+            </button>
+            <button
+              type="button"
+              onClick={() => setTemplateConfirmOpen(false)}
+              className="rounded-md border border-cms-border bg-cms-surface px-2.5 py-1.5 text-xs font-medium text-cms-muted hover:bg-cms-surface-hover hover:text-cms-ink"
+            >
+              Hủy
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {/* Inline Link Configuration Bar */}
       {linkDialogOpen ? (
         <form
           onSubmit={handleApplyLink}
-          className="border-b border-cms-brand-border bg-cms-brand-soft/60 px-4 py-3.5"
+          className="border-b border-cms-border bg-cms-sidebar px-4 py-3"
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-cms-ink">Chèn / Chỉnh sửa liên kết</p>
+            <p className="text-xs font-semibold text-cms-ink">Chèn / Chỉnh sửa liên kết</p>
             <button
               type="button"
               onClick={() => setLinkDialogOpen(false)}
               aria-label="Đóng khung liên kết"
-              className="rounded p-1 text-cms-muted hover:text-cms-ink"
+              className="rounded-md p-1 text-cms-muted hover:bg-cms-surface-hover hover:text-cms-ink"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               value={linkUrl}
@@ -317,22 +396,22 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
                 setLinkError(null);
               }}
               placeholder="/bai-viet/homestay-da-nang-gan-bien hoặc https://booking.com/..."
-              className="min-w-0 flex-1 rounded-xl border border-cms-border bg-white px-3 py-2 text-xs text-cms-ink focus:border-cms-brand focus:outline-none"
+              className="min-w-0 flex-1 rounded-md border border-cms-border bg-cms-surface px-3 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
             />
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-cms-brand px-4 py-2 text-xs font-semibold text-white hover:bg-cms-brand-hover"
+              className="shrink-0 rounded-md bg-cms-primary px-3.5 py-1.5 text-xs font-medium text-white hover:bg-cms-primary-hover"
             >
               Áp dụng link
             </button>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-4 text-xs text-cms-ink">
+          <div className="mt-2 flex flex-wrap gap-4 text-xs text-cms-ink">
             <label className="inline-flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
                 checked={openInNewTab}
                 onChange={(e) => setOpenInNewTab(e.target.checked)}
-                className="rounded border-cms-border text-cms-brand focus:ring-cms-brand"
+                className="rounded border-cms-border text-cms-accent accent-cms-accent"
               />
               <span>Mở ở tab mới (target=&quot;_blank&quot;)</span>
             </label>
@@ -341,12 +420,12 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
                 type="checkbox"
                 checked={isAffiliate}
                 onChange={(e) => setIsAffiliate(e.target.checked)}
-                className="rounded border-cms-border text-cms-brand focus:ring-cms-brand"
+                className="rounded border-cms-border text-cms-accent accent-cms-accent"
               />
               <span>Link đặt phòng / Affiliate (rel=&quot;nofollow sponsored&quot;)</span>
             </label>
           </div>
-          {linkError ? <p className="mt-2 text-xs text-cms-danger">{linkError}</p> : null}
+          {linkError ? <p className="mt-1.5 text-xs text-cms-danger">{linkError}</p> : null}
         </form>
       ) : null}
 
@@ -386,10 +465,10 @@ function ToolbarButton({
       title={label}
       aria-label={label}
       aria-pressed={active}
-      className={`rounded-lg p-1.5 transition focus-visible:outline-2 focus-visible:outline-cms-brand disabled:opacity-40 ${
+      className={`rounded-md p-1.5 transition focus-visible:outline-2 focus-visible:outline-cms-accent disabled:opacity-40 ${
         active
-          ? 'bg-cms-brand text-white'
-          : 'text-cms-ink hover:bg-cms-surface-subtle'
+          ? 'bg-cms-accent-soft text-cms-accent ring-1 ring-inset ring-cms-accent-border'
+          : 'text-cms-muted hover:bg-cms-surface-hover hover:text-cms-ink'
       }`}
     >
       {children}
