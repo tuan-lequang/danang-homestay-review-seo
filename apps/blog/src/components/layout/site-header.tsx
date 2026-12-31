@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { buildCategoryPath, SITE_NAME, type NavCategoryItem } from '@/lib/site-config';
+import {
+  SITE_NAME,
+  SITE_WORDMARK,
+  type NavCategoryItem,
+} from '@/lib/site-config';
+import { SiteDesktopNav } from './site-desktop-nav';
 import { SiteMobileNav } from './site-mobile-nav';
 
 interface SiteHeaderProps {
@@ -8,43 +13,17 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ categories }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-border bg-canvas/95 backdrop-blur-sm">
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean"
+          aria-label={`${SITE_NAME} — Trang chủ`}
+          className="shrink-0 whitespace-nowrap font-serif text-[1.35rem] font-medium tracking-[-0.02em] text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ocean font-serif text-base font-bold text-white transition-colors group-hover:bg-ocean-hover"
-          >
-            ĐN
-          </span>
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate font-serif text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-ocean">
-              {SITE_NAME}
-            </span>
-            <span className="hidden text-xs text-ink-muted sm:block">
-              Tạp chí trải nghiệm lưu trú biển Đà Nẵng
-            </span>
-          </span>
+          {SITE_WORDMARK}
         </Link>
 
-        <nav aria-label="Danh mục chính" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {categories.map((category) => (
-              <li key={category.slug}>
-                <Link
-                  href={buildCategoryPath(category.slug)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
-                >
-                  {category.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
+        <SiteDesktopNav categories={categories} />
         <SiteMobileNav categories={categories} />
       </div>
     </header>

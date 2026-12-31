@@ -38,6 +38,7 @@ import {
 } from '@/lib/seo';
 import {
   DEFAULT_CATEGORIES,
+  getCategoryNavLabel,
   getGaMeasurementId,
   getGscVerification,
 } from '@/lib/site-config';
@@ -247,6 +248,14 @@ describe('SEO metadata, JSON-LD, and optional marketing env', () => {
         NEXT_PUBLIC_GA_ID: 'javascript:alert(1)',
       }),
     ).toBeUndefined();
+  });
+
+  it('maps the 4 core category slugs to compact topbar navigation labels with fallback', () => {
+    expect(getCategoryNavLabel('review-khu-vuc', 'Review theo khu vực')).toBe('Khu vực');
+    expect(getCategoryNavLabel('theo-nhu-cau', 'Homestay theo nhu cầu')).toBe('Theo nhu cầu');
+    expect(getCategoryNavLabel('gia-re-view-dep', 'Giá rẻ & View biển')).toBe('Giá rẻ & View');
+    expect(getCategoryNavLabel('cam-nang-review', 'Tổng hợp & Kinh nghiệm')).toBe('Cẩm nang');
+    expect(getCategoryNavLabel('custom-category', 'Chuyên mục mới')).toBe('Chuyên mục mới');
   });
 });
 

@@ -11,9 +11,8 @@ loadEnvConfig(
   monorepoRoot,
   process.env.NODE_ENV !== 'production',
   console,
-  true,
+  true
 );
-
 
 const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [
   {

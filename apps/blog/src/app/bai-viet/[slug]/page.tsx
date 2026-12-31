@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/blog/breadcrumbs';
+import { EditorialDisclosure } from '@/components/blog/editorial-disclosure';
 import { RelatedPosts } from '@/components/blog/related-posts';
 import { TableOfContents } from '@/components/blog/table-of-contents';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -96,58 +97,73 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   breadcrumbItems.push({ label: post.title });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
       <Breadcrumbs items={breadcrumbItems} />
 
       <article>
-        <header className="max-w-3xl">
+        <header className="max-w-[68ch]">
           {post.category ? (
             <Link
               href={buildCategoryPath(post.category.slug)}
-              className="inline-flex items-center rounded-full bg-ocean-soft px-3 py-1 text-xs font-semibold text-ocean transition-colors hover:bg-ocean hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+              className="inline-block text-xs font-medium tracking-[0.14em] text-accent uppercase transition-colors hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {post.category.name}
             </Link>
           ) : null}
 
-          <h1 className="mt-4 font-serif text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.5rem] lg:leading-[1.2]">
+          <h1 className="mt-3 font-serif text-3xl leading-[1.18] font-normal tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.65rem]">
             {post.title}
           </h1>
 
           {post.excerpt ? (
-            <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
               {post.excerpt}
             </p>
           ) : null}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border py-3.5 text-sm text-ink-muted">
-            <span className="font-medium text-ink">Tác giả: {post.author.name}</span>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-border py-3.5 text-xs text-ink-muted sm:text-sm">
+            <span>
+              Tác giả: <span className="font-medium text-ink">{post.author.name}</span>
+            </span>
             {formattedPublishedDate ? (
-              <span>
-                Đăng ngày:{' '}
-                <time dateTime={publishedDate.toISOString()} className="text-ink">
-                  {formattedPublishedDate}
-                </time>
-              </span>
+              <>
+                <span aria-hidden="true" className="text-border">
+                  |
+                </span>
+                <span>
+                  Đăng ngày{' '}
+                  <time dateTime={publishedDate.toISOString()} className="text-ink">
+                    {formattedPublishedDate}
+                  </time>
+                </span>
+              </>
             ) : null}
             {showUpdatedDate ? (
-              <span>
-                Cập nhật:{' '}
-                <time dateTime={post.updatedAt.toISOString()} className="text-ink">
-                  {formattedUpdatedDate}
-                </time>
-              </span>
+              <>
+                <span aria-hidden="true" className="text-border">
+                  |
+                </span>
+                <span>
+                  Cập nhật{' '}
+                  <time dateTime={post.updatedAt.toISOString()} className="text-ink">
+                    {formattedUpdatedDate}
+                  </time>
+                </span>
+              </>
             ) : null}
+            <span aria-hidden="true" className="text-border">
+              |
+            </span>
             <span>{readingMinutes} phút đọc</span>
           </div>
         </header>
 
         {coverUrl ? (
           <figure className="mt-8 max-w-4xl">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-surface-muted">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border bg-surface-muted">
               <Image
                 src={coverUrl}
                 alt={coverAlt}
@@ -159,7 +175,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               />
             </div>
             {post.coverImageAlt ? (
-              <figcaption className="mt-2.5 text-center text-xs text-ink-muted">
+              <figcaption className="mt-2.5 font-serif text-xs text-ink-muted italic">
                 {post.coverImageAlt}
               </figcaption>
             ) : null}
@@ -169,8 +185,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div
           className={`mt-10 ${
             sanitized.toc.length > 0
-              ? 'grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,70ch)_260px] lg:gap-12'
-              : 'max-w-[70ch]'
+              ? 'grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,68ch)_240px] lg:gap-14'
+              : 'max-w-[68ch]'
           }`}
         >
           <div className="min-w-0">
@@ -182,16 +198,16 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             />
 
             {post.tags.length > 0 ? (
-              <footer className="mt-12 border-t border-border pt-6">
+              <footer className="mt-10 border-t border-border pt-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
-                    Từ khóa bài viết:
+                  <span className="text-[11px] font-medium tracking-[0.12em] text-ink-muted uppercase">
+                    Thẻ bài viết:
                   </span>
                   {post.tags.map((tag) => (
                     <Link
                       key={tag.id}
                       href={`/?tag=${encodeURIComponent(tag.slug)}`}
-                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-ocean hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+                      className="rounded-sm border border-border bg-surface px-2.5 py-1 text-xs text-ink-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       #{tag.name}
                     </Link>
@@ -199,6 +215,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 </div>
               </footer>
             ) : null}
+
+            <EditorialDisclosure />
           </div>
 
           <TableOfContents items={sanitized.toc} variant="desktop" />
