@@ -1,14 +1,7 @@
 'use client';
 
 import type { UserRole } from '@danang/shared';
-import {
-  AlertCircle,
-  CheckCircle2,
-  KeyRound,
-  Shield,
-  UserPlus,
-  X,
-} from 'lucide-react';
+import { AlertCircle, CheckCircle2, KeyRound, Shield, UserPlus, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { RoleBadge } from '@/components/ui/StatusBadge';
 import type { SafeUserRecord } from '@/lib/services/users';
@@ -108,10 +101,10 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-cms-ink">Quản lý người dùng</h1>
-        <p className="mt-1 text-sm text-cms-muted">
+        <h1 className="text-xl font-semibold tracking-tight text-cms-ink">Người dùng</h1>
+        <p className="mt-0.5 text-xs text-cms-muted">
           Tạo tài khoản cho đội ngũ biên tập, phân quyền ADMIN / EDITOR và đặt lại mật khẩu.
         </p>
       </div>
@@ -119,9 +112,9 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
       {error ? (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-2xl border border-red-200 bg-cms-danger-soft px-4 py-3 text-sm text-cms-danger"
+          className="flex items-center gap-2 rounded-lg border border-red-200 bg-cms-danger-soft px-3.5 py-2.5 text-xs text-cms-danger"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -129,26 +122,28 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
       {success ? (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-cms-success-soft px-4 py-3 text-sm text-cms-success"
+          className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-cms-success-soft px-3.5 py-2.5 text-xs text-cms-success"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Create User Form */}
         <form
           onSubmit={handleCreateUser}
-          className="space-y-4 rounded-2xl border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-sm)] lg:col-span-4 lg:self-start"
+          className="space-y-3.5 rounded-lg border border-cms-border bg-cms-surface p-4 lg:col-span-4 lg:self-start"
         >
-          <div className="flex items-center gap-2 border-b border-cms-border pb-3">
-            <UserPlus className="h-4 w-4 text-cms-brand" aria-hidden="true" />
-            <h2 className="text-sm font-bold text-cms-ink">Tạo tài khoản mới</h2>
+          <div className="flex items-center gap-2 border-b border-cms-border pb-2.5">
+            <UserPlus className="h-3.5 w-3.5 text-cms-accent" aria-hidden="true" />
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-cms-muted">
+              Tạo tài khoản mới
+            </h2>
           </div>
 
           <div>
-            <label htmlFor="new-user-name" className="block text-xs font-semibold text-cms-ink">
+            <label htmlFor="new-user-name" className="block text-xs font-medium text-cms-ink">
               Họ và tên <span className="text-cms-danger">*</span>
             </label>
             <input
@@ -158,12 +153,12 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nguyễn Minh Anh"
-              className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+              className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="new-user-email" className="block text-xs font-semibold text-cms-ink">
+            <label htmlFor="new-user-email" className="block text-xs font-medium text-cms-ink">
               Email đăng nhập <span className="text-cms-danger">*</span>
             </label>
             <input
@@ -173,12 +168,12 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="editor@dananghomestay.vn"
-              className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+              className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="new-user-password" className="block text-xs font-semibold text-cms-ink">
+            <label htmlFor="new-user-password" className="block text-xs font-medium text-cms-ink">
               Mật khẩu ban đầu (≥ 8 ký tự) <span className="text-cms-danger">*</span>
             </label>
             <input
@@ -189,19 +184,19 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Tối thiểu 8 ký tự"
-              className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+              className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="new-user-role" className="block text-xs font-semibold text-cms-ink">
+            <label htmlFor="new-user-role" className="block text-xs font-medium text-cms-ink">
               Vai trò
             </label>
             <select
               id="new-user-role"
               value={role}
               onChange={(e) => setRole(e.target.value as UserRole)}
-              className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+              className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
             >
               <option value="EDITOR">Biên tập viên (EDITOR)</option>
               <option value="ADMIN">Quản trị viên (ADMIN)</option>
@@ -211,14 +206,14 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
           <button
             type="submit"
             disabled={creating || !name.trim() || !email.trim() || password.length < 8}
-            className="w-full rounded-xl bg-cms-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-cms-brand-hover disabled:opacity-60"
+            className="w-full rounded-md bg-cms-primary px-3.5 py-2 text-xs font-medium text-white hover:bg-cms-primary-hover disabled:opacity-50"
           >
             {creating ? 'Đang tạo...' : 'Tạo tài khoản'}
           </button>
         </form>
 
         {/* Users List */}
-        <div className="overflow-hidden rounded-2xl border border-cms-border bg-cms-surface shadow-[var(--cms-shadow-sm)] lg:col-span-8">
+        <div className="overflow-hidden rounded-lg border border-cms-border bg-cms-surface lg:col-span-8">
           <div className="divide-y divide-cms-border">
             {users.map((u) => {
               const isSelf = u.id === currentUserId;
@@ -226,29 +221,29 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
               return (
                 <div
                   key={u.id}
-                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2.5 px-4 py-3 transition hover:bg-cms-surface-hover/50 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-cms-ink">{u.name}</p>
+                      <p className="text-[13px] font-semibold text-cms-ink">{u.name}</p>
                       {isSelf ? (
-                        <span className="rounded bg-cms-brand-soft px-1.5 py-0.5 text-[11px] font-semibold text-cms-brand">
+                        <span className="rounded bg-cms-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-cms-accent">
                           Bạn
                         </span>
                       ) : null}
                       <RoleBadge role={u.role} />
                       {!u.isActive ? (
-                        <span className="rounded-full bg-cms-danger-soft px-2 py-0.5 text-[11px] font-semibold text-cms-danger">
+                        <span className="rounded-md bg-cms-danger-soft px-1.5 py-0.5 text-[11px] font-medium text-cms-danger">
                           Đã khóa
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-0.5 text-xs text-cms-muted">
+                    <p className="mt-0.5 tabular-nums text-xs text-cms-muted">
                       {u.email} · {u.postCount} bài viết
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <select
                       aria-label={`Đổi vai trò của ${u.name}`}
                       value={u.role}
@@ -256,7 +251,7 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
                       onChange={(e) =>
                         void handleUpdateUser(u, { role: e.target.value as UserRole })
                       }
-                      className="rounded-lg border border-cms-border bg-cms-bg px-2.5 py-1.5 text-xs font-medium text-cms-ink"
+                      className="h-7 rounded-md border border-cms-border bg-cms-surface px-2 text-xs font-medium text-cms-ink focus:border-cms-accent focus:outline-none"
                     >
                       <option value="EDITOR">EDITOR</option>
                       <option value="ADMIN">ADMIN</option>
@@ -269,9 +264,9 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
                         setResetTarget(u);
                         setNewPassword('');
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-cms-border px-2.5 py-1.5 text-xs font-medium text-cms-ink hover:border-cms-brand hover:text-cms-brand"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-cms-border px-2.5 text-xs font-medium text-cms-ink hover:bg-cms-surface-hover"
                     >
-                      <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+                      <KeyRound className="h-3 w-3 text-cms-muted" aria-hidden="true" />
                       <span>Đổi MK</span>
                     </button>
 
@@ -280,13 +275,13 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
                         type="button"
                         disabled={busy}
                         onClick={() => void handleUpdateUser(u, { isActive: !u.isActive })}
-                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                        className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-xs font-medium ${
                           u.isActive
                             ? 'border-red-200 text-cms-danger hover:bg-cms-danger-soft'
                             : 'border-emerald-200 text-cms-success hover:bg-cms-success-soft'
                         }`}
                       >
-                        <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Shield className="h-3 w-3" aria-hidden="true" />
                         <span>{u.isActive ? 'Khóa' : 'Mở khóa'}</span>
                       </button>
                     ) : null}
@@ -301,21 +296,21 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
       {/* Reset Password Modal */}
       {resetTarget ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-pwd-title"
         >
-          <div className="w-full max-w-md rounded-2xl border border-cms-border bg-cms-surface p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-lg border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-md)]">
             <div className="flex items-center justify-between">
-              <h2 id="reset-pwd-title" className="text-base font-bold text-cms-ink">
+              <h2 id="reset-pwd-title" className="text-sm font-semibold text-cms-ink">
                 Đặt lại mật khẩu
               </h2>
               <button
                 type="button"
                 onClick={() => setResetTarget(null)}
                 aria-label="Đóng"
-                className="rounded-lg p-1 text-cms-soft hover:bg-cms-surface-subtle"
+                className="rounded-md p-1 text-cms-soft hover:bg-cms-surface-hover"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -331,7 +326,10 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
               className="mt-4 space-y-4"
             >
               <div>
-                <label htmlFor="admin-reset-password" className="block text-xs font-semibold text-cms-ink">
+                <label
+                  htmlFor="admin-reset-password"
+                  className="block text-xs font-medium text-cms-ink"
+                >
                   Mật khẩu mới (tối thiểu 8 ký tự)
                 </label>
                 <input
@@ -341,21 +339,21 @@ export function UsersClient({ initialUsers, currentUserId }: UsersClientProps) {
                   minLength={8}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-cms-border px-3 py-2 text-sm focus:border-cms-brand focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-cms-border px-3 py-1.5 text-xs focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setResetTarget(null)}
-                  className="rounded-xl border border-cms-border px-4 py-2 text-sm font-medium text-cms-ink"
+                  className="rounded-md border border-cms-border px-3.5 py-1.5 text-xs font-medium text-cms-ink hover:bg-cms-surface-hover"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={updatingId !== null || newPassword.length < 8}
-                  className="rounded-xl bg-cms-brand px-4 py-2 text-sm font-semibold text-white hover:bg-cms-brand-hover disabled:opacity-60"
+                  className="rounded-md bg-cms-primary px-3.5 py-1.5 text-xs font-medium text-white hover:bg-cms-primary-hover disabled:opacity-50"
                 >
                   {updatingId ? 'Đang lưu...' : 'Lưu mật khẩu mới'}
                 </button>

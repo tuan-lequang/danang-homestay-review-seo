@@ -47,18 +47,18 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
   }
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto max-w-lg space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-cms-ink">Tài khoản &amp; Mật khẩu</h1>
-        <p className="mt-1 text-sm text-cms-muted">
-          Cập nhật mật khẩu cá nhân của bạn. Các phiên đăng nhập cũ trên thiết bị khác sẽ tự động hết hiệu lực.
+        <h1 className="text-xl font-semibold tracking-tight text-cms-ink">Đổi mật khẩu</h1>
+        <p className="mt-0.5 text-xs text-cms-muted">
+          Cập nhật mật khẩu cá nhân. Các phiên đăng nhập cũ trên thiết bị khác sẽ tự động hết hiệu lực.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-sm)]">
+      <div className="rounded-lg border border-cms-border bg-cms-sidebar px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-sm font-bold text-cms-ink">{user.name}</p>
+            <p className="text-xs font-semibold text-cms-ink">{user.name}</p>
             <p className="text-xs text-cms-muted">{user.email}</p>
           </div>
           <RoleBadge role={user.role} />
@@ -67,19 +67,21 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-2xl border border-cms-border bg-cms-surface p-6 shadow-[var(--cms-shadow-sm)]"
+        className="space-y-4 rounded-lg border border-cms-border bg-cms-surface p-5"
       >
-        <div className="flex items-center gap-2 border-b border-cms-border pb-3">
-          <KeyRound className="h-4 w-4 text-cms-brand" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-cms-ink">Đổi mật khẩu</h2>
+        <div className="flex items-center gap-2 border-b border-cms-border pb-2.5">
+          <KeyRound className="h-3.5 w-3.5 text-cms-accent" aria-hidden="true" />
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-cms-muted">
+            Mật khẩu mới
+          </h2>
         </div>
 
         {error ? (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl border border-red-200 bg-cms-danger-soft px-3.5 py-2.5 text-sm text-cms-danger"
+            className="flex items-center gap-2 rounded-md border border-red-200 bg-cms-danger-soft px-3 py-2 text-xs text-cms-danger"
           >
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </div>
         ) : null}
@@ -87,15 +89,15 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
         {success ? (
           <div
             role="status"
-            className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-cms-success-soft px-3.5 py-2.5 text-sm text-cms-success"
+            className="flex items-center gap-2 rounded-md border border-emerald-200 bg-cms-success-soft px-3 py-2 text-xs text-cms-success"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{success}</span>
           </div>
         ) : null}
 
         <div>
-          <label htmlFor="pwd-current" className="block text-xs font-semibold text-cms-ink">
+          <label htmlFor="pwd-current" className="block text-xs font-medium text-cms-ink">
             Mật khẩu hiện tại <span className="text-cms-danger">*</span>
           </label>
           <input
@@ -105,12 +107,12 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
             autoComplete="current-password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-cms-border px-3.5 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+            className="mt-1.5 w-full rounded-md border border-cms-border px-3 py-2 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
         </div>
 
         <div>
-          <label htmlFor="pwd-new" className="block text-xs font-semibold text-cms-ink">
+          <label htmlFor="pwd-new" className="block text-xs font-medium text-cms-ink">
             Mật khẩu mới (tối thiểu 8 ký tự) <span className="text-cms-danger">*</span>
           </label>
           <input
@@ -121,12 +123,12 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
             autoComplete="new-password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-cms-border px-3.5 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+            className="mt-1.5 w-full rounded-md border border-cms-border px-3 py-2 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
         </div>
 
         <div>
-          <label htmlFor="pwd-confirm" className="block text-xs font-semibold text-cms-ink">
+          <label htmlFor="pwd-confirm" className="block text-xs font-medium text-cms-ink">
             Nhập lại mật khẩu mới <span className="text-cms-danger">*</span>
           </label>
           <input
@@ -137,14 +139,14 @@ export function ChangePasswordForm({ user }: { user: SessionUser }) {
             autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-cms-border px-3.5 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+            className="mt-1.5 w-full rounded-md border border-cms-border px-3 py-2 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting || !currentPassword || newPassword.length < 8 || !confirmPassword}
-          className="rounded-xl bg-cms-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-cms-brand-hover disabled:opacity-60"
+          className="rounded-md bg-cms-primary px-4 py-2 text-xs font-medium text-white hover:bg-cms-primary-hover disabled:opacity-50"
         >
           {submitting ? 'Đang cập nhật...' : 'Cập nhật mật khẩu'}
         </button>

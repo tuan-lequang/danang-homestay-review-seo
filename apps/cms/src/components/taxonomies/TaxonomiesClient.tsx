@@ -177,48 +177,50 @@ export function TaxonomiesClient({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-cms-ink">Danh mục &amp; Tags</h1>
-        <p className="mt-1 text-sm text-cms-muted">
+        <h1 className="text-xl font-semibold tracking-tight text-cms-ink">Danh mục &amp; Tags</h1>
+        <p className="mt-0.5 text-xs text-cms-muted">
           Tổ chức chuyên mục và thẻ để tối ưu internal linking 3 bài viết liên quan trên Blog.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-cms-border">
+      <div className="flex gap-1 border-b border-cms-border">
         <button
           type="button"
           onClick={() => setActiveTab('categories')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition ${
             activeTab === 'categories'
-              ? 'border-cms-brand text-cms-brand'
+              ? 'border-cms-accent font-semibold text-cms-ink'
               : 'border-transparent text-cms-muted hover:text-cms-ink'
           }`}
         >
-          <FolderTree className="h-4 w-4" aria-hidden="true" />
-          <span>Danh mục ({categories.length})</span>
+          <FolderTree className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Danh mục</span>
+          <span className="tabular-nums text-[11px] text-cms-soft">{categories.length}</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('tags')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition ${
             activeTab === 'tags'
-              ? 'border-cms-brand text-cms-brand'
+              ? 'border-cms-accent font-semibold text-cms-ink'
               : 'border-transparent text-cms-muted hover:text-cms-ink'
           }`}
         >
-          <TagIcon className="h-4 w-4" aria-hidden="true" />
-          <span>Tags ({tags.length})</span>
+          <TagIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Tags</span>
+          <span className="tabular-nums text-[11px] text-cms-soft">{tags.length}</span>
         </button>
       </div>
 
       {error ? (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-2xl border border-red-200 bg-cms-danger-soft px-4 py-3 text-sm text-cms-danger"
+          className="flex items-center gap-2 rounded-lg border border-red-200 bg-cms-danger-soft px-3.5 py-2.5 text-xs text-cms-danger"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -226,23 +228,23 @@ export function TaxonomiesClient({
       {success ? (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-cms-success-soft px-4 py-3 text-sm text-cms-success"
+          className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-cms-success-soft px-3.5 py-2.5 text-xs text-cms-success"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       ) : null}
 
       {activeTab === 'categories' ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Category Form (ADMIN only) */}
           {isAdmin ? (
             <form
               onSubmit={handleSaveCategory}
-              className="space-y-4 rounded-2xl border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-sm)] lg:col-span-4 lg:self-start"
+              className="space-y-3.5 rounded-lg border border-cms-border bg-cms-surface p-4 lg:col-span-4 lg:self-start"
             >
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-cms-ink">
+              <div className="flex items-center justify-between border-b border-cms-border pb-2.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-cms-muted">
                   {editingCatId ? 'Sửa danh mục' : 'Thêm danh mục mới'}
                 </h2>
                 {editingCatId ? (
@@ -250,15 +252,15 @@ export function TaxonomiesClient({
                     type="button"
                     onClick={resetCategoryForm}
                     aria-label="Hủy sửa danh mục"
-                    className="rounded-lg p-1 text-cms-soft hover:bg-cms-surface-subtle hover:text-cms-ink"
+                    className="rounded-md p-1 text-cms-soft hover:bg-cms-surface-hover hover:text-cms-ink"
                   >
-                    <X className="h-4 w-4" aria-hidden="true" />
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ) : null}
               </div>
 
               <div>
-                <label htmlFor="cat-name" className="block text-xs font-semibold text-cms-ink">
+                <label htmlFor="cat-name" className="block text-xs font-medium text-cms-ink">
                   Tên danh mục <span className="text-cms-danger">*</span>
                 </label>
                 <input
@@ -274,12 +276,12 @@ export function TaxonomiesClient({
                     }
                   }}
                   placeholder="VD: Review theo khu vực"
-                  className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
                 />
               </div>
 
               <div>
-                <label htmlFor="cat-slug" className="block text-xs font-semibold text-cms-ink">
+                <label htmlFor="cat-slug" className="block text-xs font-medium text-cms-ink">
                   Slug
                 </label>
                 <input
@@ -291,12 +293,12 @@ export function TaxonomiesClient({
                     setCatSlug(e.target.value);
                   }}
                   placeholder="review-khu-vuc"
-                  className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 font-mono text-xs text-cms-ink focus:border-cms-brand focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 font-mono text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
                 />
               </div>
 
               <div>
-                <label htmlFor="cat-desc" className="block text-xs font-semibold text-cms-ink">
+                <label htmlFor="cat-desc" className="block text-xs font-medium text-cms-ink">
                   Mô tả ngắn
                 </label>
                 <textarea
@@ -305,16 +307,16 @@ export function TaxonomiesClient({
                   value={catDesc}
                   onChange={(e) => setCatDesc(e.target.value)}
                   placeholder="Mô tả ngắn hiển thị trên trang chuyên mục..."
-                  className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingCat || !catName.trim()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-cms-brand px-4 py-2 text-sm font-semibold text-white hover:bg-cms-brand-hover disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-cms-primary px-3.5 py-2 text-xs font-medium text-white hover:bg-cms-primary-hover disabled:opacity-50"
               >
-                <Plus className="h-4 w-4" aria-hidden="true" />
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   {savingCat ? 'Đang lưu...' : editingCatId ? 'Cập nhật danh mục' : 'Tạo danh mục'}
                 </span>
@@ -324,27 +326,27 @@ export function TaxonomiesClient({
 
           {/* Categories List */}
           <div
-            className={`overflow-hidden rounded-2xl border border-cms-border bg-cms-surface shadow-[var(--cms-shadow-sm)] ${
+            className={`overflow-hidden rounded-lg border border-cms-border bg-cms-surface ${
               isAdmin ? 'lg:col-span-8' : 'lg:col-span-12'
             }`}
           >
             {categories.length === 0 ? (
-              <div className="p-10 text-center text-sm text-cms-muted">Chưa có danh mục nào.</div>
+              <div className="p-10 text-center text-xs text-cms-muted">Chưa có danh mục nào.</div>
             ) : (
               <div className="divide-y divide-cms-border">
                 {categories.map((cat) => (
                   <div
                     key={cat.id}
-                    className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2.5 px-4 py-3 transition hover:bg-cms-surface-hover/50 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-cms-ink">{cat.name}</h3>
-                        <span className="rounded-full bg-cms-surface-subtle px-2 py-0.5 text-xs text-cms-muted">
+                        <h3 className="text-[13px] font-semibold text-cms-ink">{cat.name}</h3>
+                        <span className="tabular-nums rounded-md bg-cms-surface-hover px-1.5 py-0.5 text-[11px] font-medium text-cms-muted">
                           {cat.postCount} bài
                         </span>
                       </div>
-                      <p className="mt-0.5 font-mono text-xs text-cms-soft">/{cat.slug}</p>
+                      <p className="mt-0.5 font-mono text-[11px] text-cms-soft">/{cat.slug}</p>
                       {cat.description ? (
                         <p className="mt-1 text-xs leading-relaxed text-cms-muted">
                           {cat.description}
@@ -352,7 +354,7 @@ export function TaxonomiesClient({
                       ) : null}
                     </div>
                     {isAdmin ? (
-                      <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -362,9 +364,9 @@ export function TaxonomiesClient({
                             setCatSlugTouched(true);
                             setCatDesc(cat.description ?? '');
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-cms-border px-2.5 py-1.5 text-xs font-medium text-cms-ink hover:border-cms-brand hover:text-cms-brand"
+                          className="inline-flex items-center gap-1 rounded-md border border-cms-border px-2.5 py-1 text-xs font-medium text-cms-ink hover:bg-cms-surface-hover"
                         >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Pencil className="h-3 w-3" aria-hidden="true" />
                           <span>Sửa</span>
                         </button>
                         <button
@@ -373,7 +375,8 @@ export function TaxonomiesClient({
                             setDeleteTarget({ kind: 'category', id: cat.id, name: cat.name })
                           }
                           aria-label={`Xóa danh mục ${cat.name}`}
-                          className="rounded-lg border border-red-200 p-1.5 text-cms-danger hover:bg-cms-danger-soft"
+                          title="Xóa danh mục"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-cms-muted hover:border-red-200 hover:bg-cms-danger-soft hover:text-cms-danger"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -386,14 +389,14 @@ export function TaxonomiesClient({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Tag Create/Edit Form (ADMIN full, EDITOR create only) */}
           <form
             onSubmit={handleSaveTag}
-            className="space-y-4 rounded-2xl border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-sm)] lg:col-span-4 lg:self-start"
+            className="space-y-3.5 rounded-lg border border-cms-border bg-cms-surface p-4 lg:col-span-4 lg:self-start"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-cms-ink">
+            <div className="flex items-center justify-between border-b border-cms-border pb-2.5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-cms-muted">
                 {editingTagId ? 'Sửa tag' : 'Thêm tag mới'}
               </h2>
               {editingTagId ? (
@@ -401,15 +404,15 @@ export function TaxonomiesClient({
                   type="button"
                   onClick={resetTagForm}
                   aria-label="Hủy sửa tag"
-                  className="rounded-lg p-1 text-cms-soft hover:bg-cms-surface-subtle hover:text-cms-ink"
+                  className="rounded-md p-1 text-cms-soft hover:bg-cms-surface-hover hover:text-cms-ink"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               ) : null}
             </div>
 
             <div>
-              <label htmlFor="tag-name" className="block text-xs font-semibold text-cms-ink">
+              <label htmlFor="tag-name" className="block text-xs font-medium text-cms-ink">
                 Tên thẻ (Tag) <span className="text-cms-danger">*</span>
               </label>
               <input
@@ -425,12 +428,12 @@ export function TaxonomiesClient({
                   }
                 }}
                 placeholder="VD: Gần biển Mỹ Khê"
-                className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 text-sm text-cms-ink focus:border-cms-brand focus:outline-none"
+                className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
               />
             </div>
 
             <div>
-              <label htmlFor="tag-slug" className="block text-xs font-semibold text-cms-ink">
+              <label htmlFor="tag-slug" className="block text-xs font-medium text-cms-ink">
                 Slug
               </label>
               <input
@@ -442,43 +445,43 @@ export function TaxonomiesClient({
                   setTagSlug(e.target.value);
                 }}
                 placeholder="gan-bien-my-khe"
-                className="mt-1 w-full rounded-xl border border-cms-border px-3 py-2 font-mono text-xs text-cms-ink focus:border-cms-brand focus:outline-none"
+                className="mt-1 w-full rounded-md border border-cms-border px-2.5 py-1.5 font-mono text-xs text-cms-ink focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingTag || !tagName.trim()}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-cms-brand px-4 py-2 text-sm font-semibold text-white hover:bg-cms-brand-hover disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-cms-primary px-3.5 py-2 text-xs font-medium text-white hover:bg-cms-primary-hover disabled:opacity-50"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{savingTag ? 'Đang lưu...' : editingTagId ? 'Cập nhật tag' : 'Tạo tag mới'}</span>
             </button>
           </form>
 
           {/* Tags List */}
-          <div className="overflow-hidden rounded-2xl border border-cms-border bg-cms-surface shadow-[var(--cms-shadow-sm)] lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-cms-border bg-cms-surface lg:col-span-8">
             {tags.length === 0 ? (
-              <div className="p-10 text-center text-sm text-cms-muted">Chưa có tag nào.</div>
+              <div className="p-10 text-center text-xs text-cms-muted">Chưa có tag nào.</div>
             ) : (
               <div className="divide-y divide-cms-border">
                 {tags.map((tag) => (
                   <div
                     key={tag.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3"
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 transition hover:bg-cms-surface-hover/50"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-cms-ink">#{tag.name}</span>
-                        <span className="rounded-full bg-cms-surface-subtle px-2 py-0.5 text-xs text-cms-muted">
+                        <span className="text-[13px] font-medium text-cms-ink">#{tag.name}</span>
+                        <span className="tabular-nums rounded-md bg-cms-surface-hover px-1.5 py-0.5 text-[11px] text-cms-muted">
                           {tag.postCount} bài
                         </span>
                       </div>
-                      <p className="font-mono text-xs text-cms-soft">{tag.slug}</p>
+                      <p className="font-mono text-[11px] text-cms-soft">{tag.slug}</p>
                     </div>
 
                     {isAdmin ? (
-                      <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -487,16 +490,17 @@ export function TaxonomiesClient({
                             setTagSlug(tag.slug);
                             setTagSlugTouched(true);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-cms-border px-2.5 py-1.5 text-xs font-medium text-cms-ink hover:border-cms-brand hover:text-cms-brand"
+                          className="inline-flex items-center gap-1 rounded-md border border-cms-border px-2.5 py-1 text-xs font-medium text-cms-ink hover:bg-cms-surface-hover"
                         >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Pencil className="h-3 w-3" aria-hidden="true" />
                           <span>Sửa</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setDeleteTarget({ kind: 'tag', id: tag.id, name: tag.name })}
                           aria-label={`Xóa tag ${tag.name}`}
-                          className="rounded-lg border border-red-200 p-1.5 text-cms-danger hover:bg-cms-danger-soft"
+                          title="Xóa tag"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-cms-muted hover:border-red-200 hover:bg-cms-danger-soft hover:text-cms-danger"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertCircle, Eye, EyeOff, Lock, Mail, Palmtree } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
@@ -48,25 +48,30 @@ export function LoginForm({ nextPath }: LoginFormProps) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cms-bg px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-cms-border bg-cms-surface p-7 shadow-[var(--cms-shadow-md)] sm:p-8">
-        <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cms-brand text-white shadow-sm">
-            <Palmtree className="h-6 w-6" aria-hidden="true" />
+    <div className="flex min-h-screen items-center justify-center bg-cms-sidebar px-4 py-12">
+      <div className="w-full max-w-[400px] rounded-lg border border-cms-border bg-cms-surface p-6 shadow-[var(--cms-shadow-sm)] sm:p-7">
+        <div className="border-b border-cms-border pb-5">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold tracking-tight text-cms-ink">
+              Đà Nẵng Homestay
+            </span>
+            <span className="rounded border border-cms-border bg-cms-sidebar px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cms-muted">
+              CMS
+            </span>
           </div>
-          <h1 className="mt-4 text-xl font-bold tracking-tight text-cms-ink">
-            Đăng nhập Admin CMS
+          <h1 className="mt-3 text-xl font-semibold tracking-tight text-cms-ink">
+            Đăng nhập quản trị
           </h1>
-          <p className="mt-1.5 text-balance text-sm text-cms-muted">
+          <p className="mt-1 text-balance text-xs leading-relaxed text-cms-muted">
             Hệ thống quản trị bài viết &amp; SEO — Review Homestay Đà Nẵng
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-cms-danger-soft px-3.5 py-3 text-sm text-cms-danger"
+              className="flex items-start gap-2 rounded-md border border-red-200 bg-cms-danger-soft px-3 py-2.5 text-xs text-cms-danger"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
@@ -74,12 +79,12 @@ export function LoginForm({ nextPath }: LoginFormProps) {
           ) : null}
 
           <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-cms-ink">
+            <label htmlFor="login-email" className="block text-xs font-medium text-cms-ink">
               Email tài khoản
             </label>
             <div className="relative mt-1.5">
               <Mail
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cms-soft"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cms-soft"
                 aria-hidden="true"
               />
               <input
@@ -91,18 +96,18 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@dananghomestay.vn"
-                className="w-full rounded-xl border border-cms-border bg-cms-surface py-2.5 pl-10 pr-3.5 text-sm text-cms-ink placeholder:text-cms-soft focus:border-cms-brand focus:outline-none focus:ring-2 focus:ring-cms-brand/20"
+                className="h-10 w-full rounded-md border border-cms-border bg-cms-surface pl-9 pr-3 text-sm text-cms-ink placeholder:text-cms-soft focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-sm font-medium text-cms-ink">
+            <label htmlFor="login-password" className="block text-xs font-medium text-cms-ink">
               Mật khẩu
             </label>
             <div className="relative mt-1.5">
               <Lock
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cms-soft"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cms-soft"
                 aria-hidden="true"
               />
               <input
@@ -114,13 +119,13 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu"
-                className="w-full rounded-xl border border-cms-border bg-cms-surface py-2.5 pl-10 pr-11 text-sm text-cms-ink placeholder:text-cms-soft focus:border-cms-brand focus:outline-none focus:ring-2 focus:ring-cms-brand/20"
+                className="h-10 w-full rounded-md border border-cms-border bg-cms-surface pl-9 pr-11 text-sm text-cms-ink placeholder:text-cms-soft focus:border-cms-accent focus:outline-none focus:ring-1 focus:ring-cms-accent"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-cms-soft hover:bg-cms-surface-subtle hover:text-cms-ink"
+                className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-cms-soft transition hover:text-cms-ink focus-visible:outline-2 focus-visible:outline-cms-accent"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -134,13 +139,13 @@ export function LoginForm({ nextPath }: LoginFormProps) {
           <button
             type="submit"
             disabled={submitting || !email.trim() || !password}
-            className="mt-2 flex w-full items-center justify-center rounded-xl bg-cms-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cms-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cms-brand disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-1 flex h-10 w-full items-center justify-center rounded-md bg-cms-primary px-4 text-sm font-medium text-white transition hover:bg-cms-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cms-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-cms-soft">
+        <p className="mt-5 text-center text-[11px] text-cms-soft">
           Dành riêng cho đội ngũ biên tập &amp; quản trị nội dung.
         </p>
       </div>

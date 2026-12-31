@@ -43,28 +43,28 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-cms-border bg-cms-surface p-6 shadow-xl">
-        <div className="flex items-start justify-between gap-4">
+      <div className="w-full max-w-md rounded-lg border border-cms-border bg-cms-surface p-5 shadow-[var(--cms-shadow-md)]">
+        <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <div
-              className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${
                 destructive
                   ? 'bg-cms-danger-soft text-cms-danger'
                   : 'bg-cms-warning-soft text-cms-warning'
               }`}
             >
-              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <h2 id="confirm-dialog-title" className="text-base font-semibold text-cms-ink">
+              <h2 id="confirm-dialog-title" className="text-sm font-semibold text-cms-ink">
                 {title}
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-cms-muted">{description}</p>
+              <p className="mt-1 text-xs leading-relaxed text-cms-muted">{description}</p>
             </div>
           </div>
           <button
@@ -72,18 +72,18 @@ export function ConfirmDialog({
             onClick={onCancel}
             disabled={loading}
             aria-label="Đóng hộp thoại"
-            className="rounded-lg p-1 text-cms-soft transition hover:bg-cms-surface-subtle hover:text-cms-ink disabled:opacity-50"
+            className="rounded-md p-1 text-cms-soft transition hover:bg-cms-surface-hover hover:text-cms-ink disabled:opacity-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-2.5">
+        <div className="mt-5 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-xl border border-cms-border bg-cms-surface px-4 py-2 text-sm font-medium text-cms-ink transition hover:bg-cms-surface-subtle disabled:opacity-50"
+            className="rounded-md border border-cms-border bg-cms-surface px-3.5 py-1.5 text-xs font-medium text-cms-ink transition hover:bg-cms-surface-hover disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -91,10 +91,10 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-xl px-4 py-2 text-sm font-medium text-white transition disabled:opacity-60 ${
+            className={`rounded-md px-3.5 py-1.5 text-xs font-medium text-white transition disabled:opacity-60 ${
               destructive
                 ? 'bg-cms-danger hover:bg-red-800'
-                : 'bg-cms-brand hover:bg-cms-brand-hover'
+                : 'bg-cms-primary hover:bg-cms-primary-hover'
             }`}
           >
             {loading ? 'Đang xử lý...' : confirmLabel}
