@@ -7,7 +7,13 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const monorepoRoot = path.resolve(currentDir, '../..');
 
 // Load shared environment variables from monorepo root without overriding already-set values.
-loadEnvConfig(monorepoRoot);
+loadEnvConfig(
+  monorepoRoot,
+  process.env.NODE_ENV !== 'production',
+  console,
+  true,
+);
+
 
 const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [
   {
